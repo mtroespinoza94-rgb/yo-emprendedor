@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es" data-composition-variables='[{"id":"ground","type":"color","label":"Fondo","default":"#F7F6FA"},{"id":"ink","type":"color","label":"Texto","default":"#19171D"},{"id":"accent","type":"color","label":"Acento","default":"#6530B8"}]'>
+<head><meta charset="utf-8"><title>YoEmprendedor</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"GeistV";src:url("assets/fonts/geist.woff2") format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F7F6FA}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"GeistV",sans-serif;color:var(--ink,#19171D);letter-spacing:-.045em}
+.full{position:absolute;inset:0}
+#bg{background:var(--ground,#F7F6FA)}
+#halo{position:absolute;left:-60px;top:360px;width:1200px;height:1200px;border-radius:50%;background:radial-gradient(circle,rgba(101,48,184,.20) 0%,rgba(101,48,184,.07) 42%,rgba(101,48,184,0) 68%)}
+.h{position:absolute;left:80px;width:920px;text-align:center;font-weight:650;font-size:104px;line-height:1.04}
+.num{font-variant-numeric:tabular-nums}
+.w{display:inline-block}
+/* hook */
+#hk-num{position:absolute;left:0;width:1080px;top:740px;text-align:center}
+#hk-num b{display:block;font-weight:700;font-size:270px;line-height:1;letter-spacing:-.065em}
+#hk-num span{display:block;margin-top:26px;font-size:54px;font-weight:500;color:#696570;letter-spacing:-.03em}
+#hk-q{top:830px;font-size:148px;font-weight:700;line-height:1}
+#hk-q em{font-style:normal;color:var(--accent,#6530B8)}
+/* telefono */
+#phone{position:absolute;left:116px;top:586px;width:848px;height:1803px;border-radius:112px;background:#19171D;box-shadow:0 60px 120px rgba(25,23,29,.20),0 8px 24px rgba(25,23,29,.10)}
+#glass{position:absolute;left:14px;top:14px;width:820px;height:1775px;border-radius:98px;overflow:hidden;background:#F3F3F5}
+#s390{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(2.10256);transform-origin:0 0;font-family:"Inter",sans-serif;letter-spacing:0}
+#s390 img{position:absolute;left:0;top:0;width:390px;height:844px;display:block}
+#scrim{position:absolute;inset:0;background:rgba(20,15,30,.5)}
+#sheet{position:absolute;left:0;top:51px;width:390px;height:793px;overflow:hidden;border-radius:22px 22px 0 0;background:#F3F3F5}
+#sheet img{top:-51px}
+.fld{position:absolute;top:226px;width:130px;height:24px;background:#fff;font-size:16px;line-height:24px;color:#18181B}
+#f-costo{left:45px}#f-precio{left:211px}
+.ring{position:absolute;top:215.6px;width:158px;height:48px;border:2px solid #6530B8;border-radius:11px;box-shadow:0 0 0 4px rgba(101,48,184,.14)}
+#press{position:absolute;left:16px;top:718px;width:358px;height:50px;border-radius:11px;background:#19171D}
+#pressWa{position:absolute;left:318px;top:286px;width:40px;height:40px;border-radius:12px;background:#0b3d20}
+.ph{position:absolute;left:0;color:#71717A}
+#hole{position:absolute;left:14px;top:397px;width:362px;height:193px;background:#F3F3F5}
+/* tarjeta ganancia */
+#gan{position:absolute;left:163.6px;top:1995px;width:752.8px;height:193px;border-radius:30px;background:#F0FDF4;border:2px solid #DDF3E5;color:#15803D;font-family:"Inter",sans-serif;letter-spacing:-.02em}
+#gan .l{position:absolute;left:36px;top:46px;font-size:29px;font-weight:700}
+#gan .v{position:absolute;right:34px;top:32px;font-size:50px;font-weight:700}
+#gan .t{position:absolute;left:36px;top:118px;font-size:28px;font-weight:400}
+/* whatsapp */
+#wa{position:absolute;left:150px;top:1100px;width:780px;height:412px;padding:62px 52px 0;border-radius:44px 44px 10px 44px;background:#DCF8C6;color:#19171D;font-size:54px;line-height:1.3;font-weight:450;letter-spacing:-.022em;box-shadow:0 30px 70px rgba(25,23,29,.18)}
+/* resumen */
+#hero{position:absolute;left:163.6px;width:752.8px;height:396px;top:1108px}
+#hero img{width:100%;height:100%;display:block;border-radius:36px;box-shadow:0 40px 90px rgba(25,23,29,.16)}
+#sum{top:380px;font-size:112px}
+#sum .g{color:#696570}#sum .w{margin:0 .02em}
+/* cierre */
+#mark{position:absolute;left:390px;top:520px;width:300px;height:278px;overflow:visible}
+#brand{top:850px;font-size:112px;font-weight:700;letter-spacing:-.05em}
+#brand i{font-style:normal;color:var(--accent,#6530B8)}
+#cta{top:1035px;font-size:60px;font-weight:500;letter-spacing:-.035em}
+#url{position:absolute;left:270px;top:1180px;width:540px;height:116px;border-radius:58px;background:var(--accent,#6530B8);color:#fff;text-align:center;line-height:112px;font-size:46px;font-weight:600;letter-spacing:-.025em}
+#nt{top:1330px;font-size:36px;font-weight:500;color:#696570;letter-spacing:-.02em}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="24" data-width="1080" data-height="1920">
+  <div id="bg" class="full"></div>
+  <div class="full" data-layout-ignore><div id="halo"></div></div>
+
+  <div id="sc-hook" class="clip full" data-start="0" data-duration="4.7" data-track-index="1" style="z-index:3">
+    <div id="hk-num" data-layout-allow-overlap><b class="num">$1,150</b><span>vendidos hoy</span></div>
+    <div id="hk-q" class="h" data-layout-allow-overlap><span class="w">¿Cuánto</span> <span class="w">gané</span><br><span class="w"><em>de verdad?</em></span></div>
+  </div>
+
+  <div id="sc-phone" class="clip full" data-start="4.1" data-duration="13.1" data-track-index="2" style="z-index:2">
+    <div id="cam" class="full" data-layout-allow-overflow>
+      <div id="h2" class="h" style="top:300px">La app hace<br>las cuentas.</div>
+      <div id="h3" class="h" style="top:300px">¿Quién todavía<br>me debe?</div>
+      <div id="phone"><div id="glass"><div id="s390">
+        <img id="im-home" src="assets/img/home.png" alt="">
+        <div id="pressWa"></div><div id="hole"></div>
+        <div id="scrim"></div>
+        <div id="sheet"><img id="im-form" src="assets/img/f_empty.png" alt="">
+          <div class="ring" id="r1" style="left:33px"></div><div class="ring" id="r2" style="left:199px"></div>
+          <div class="fld num" id="f-costo"><span id="tx1"></span><span class="ph" id="ph1">0.00</span></div><div class="fld num" id="f-precio"><span id="tx2"></span><span class="ph" id="ph2">0.00</span></div>
+          <div id="press"></div>
+        </div>
+      </div></div></div>
+      <div id="gan"><span class="l">Ganancia de esta venta</span><span class="v num" id="gv">$530.00</span><span class="t num" id="gt">Total $1,150.00 · costo $620.00</span></div>
+    </div>
+  </div>
+
+  <div id="sc-wa" class="clip full" data-start="12.6" data-duration="4" data-track-index="3" style="z-index:4">
+    <div id="wa" data-layout-allow-occlusion>Hola Marisol, tienes un saldo pendiente de <b>$1,150</b>. ¿Cuándo te queda bien liquidarlo?</div>
+  </div>
+
+  <div id="sc-sum" class="clip full" data-start="16.2" data-duration="4.2" data-track-index="4" style="z-index:3">
+    <div id="hero"><img id="im-hero" src="assets/img/hero.png" alt=""></div>
+    <div id="sum" class="h"><span class="w">Tus ventas.</span><br><span class="w">Tus cobros.</span><br><span class="w">Tu ganancia.</span><br><span class="w g">En un solo lugar.</span></div>
+  </div>
+
+  <div id="sc-end" class="clip full" data-start="20.1" data-duration="3.9" data-track-index="5" style="z-index:5">
+    <svg id="mark" viewBox="96 24 320 296"><path id="mk-b" d="M152 40 H360 A40 40 0 0 1 400 80 V208 A40 40 0 0 1 360 248 H252 L196 304 V248 H152 A40 40 0 0 1 112 208 V80 A40 40 0 0 1 152 40 Z" fill="#fff" stroke="#6530B8" stroke-width="18" stroke-linejoin="round"/><path id="mk-l" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="110" d="M165 184 221 135 253 170 327 97" fill="none" stroke="#E11D2E" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle id="mk-d" cx="327" cy="97" r="18" fill="#E11D2E"/></svg>
+    <div id="brand" class="h"><i>Yo</i>Emprendedor</div>
+    <div id="cta" class="h">Empieza gratis.</div>
+    <div id="url">yoemprendedor.app</div>
+    <div id="nt" class="h">Sin tarjeta · Desde tu celular</div>
+  </div>
+<audio id="bed" class="clip" src="assets/music/bed.mp3" data-start="0" data-duration="24" data-track-index="10" data-fade-out="1.6" data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.35},{"t":0.1,"v":0.35},{"t":0.35,"v":0.14},{"t":3.44,"v":0.14},{"t":3.79,"v":0.35},{"t":4.5,"v":0.35},{"t":4.75,"v":0.14},{"t":8.91,"v":0.14},{"t":9.26,"v":0.35},{"t":10.45,"v":0.35},{"t":10.7,"v":0.14},{"t":14.39,"v":0.14},{"t":14.74,"v":0.35},{"t":16.5,"v":0.35},{"t":16.75,"v":0.14},{"t":19.97,"v":0.14},{"t":20.45,"v":0.14},{"t":22.39,"v":0.14},{"t":22.74,"v":0.35}]}]}'></audio>
+<audio id="vo1" class="clip" src="assets/vo/1.wav" data-start="0.35" data-track-index="11" data-volume="1.7" ></audio>
+<audio id="vo2" class="clip" src="assets/vo/2.wav" data-start="4.75" data-track-index="11" data-volume="1.7" ></audio>
+<audio id="vo3" class="clip" src="assets/vo/3.wav" data-start="10.7" data-track-index="11" data-volume="1.7" ></audio>
+<audio id="vo4a" class="clip" src="assets/vo/4a.wav" data-start="16.75" data-track-index="11" data-volume="1.7" ></audio>
+<audio id="vo4b" class="clip" src="assets/vo/4b.wav" data-start="20.45" data-track-index="11" data-volume="1.7" ></audio>
+<audio id="sfx0" class="clip" src="assets/sfx/impactSoft_medium_001.ogg" data-start="1.6" data-track-index="12" data-volume="0.5" ></audio>
+<audio id="sfx1" class="clip" src="assets/sfx/card-slide-1.ogg" data-start="4.2" data-track-index="13" data-volume="0.28" ></audio>
+<audio id="sfx2" class="clip" src="assets/sfx/keypress-003.wav" data-start="5.34" data-track-index="14" data-volume="0.3" ></audio>
+<audio id="sfx3" class="clip" src="assets/sfx/keypress-007.wav" data-start="5.5" data-track-index="12" data-volume="0.3" ></audio>
+<audio id="sfx4" class="clip" src="assets/sfx/keypress-003.wav" data-start="5.66" data-track-index="13" data-volume="0.3" ></audio>
+<audio id="sfx5" class="clip" src="assets/sfx/keypress-007.wav" data-start="6.56" data-track-index="14" data-volume="0.3" ></audio>
+<audio id="sfx6" class="clip" src="assets/sfx/keypress-003.wav" data-start="6.7" data-track-index="12" data-volume="0.3" ></audio>
+<audio id="sfx7" class="clip" src="assets/sfx/keypress-007.wav" data-start="6.84" data-track-index="13" data-volume="0.3" ></audio>
+<audio id="sfx8" class="clip" src="assets/sfx/keypress-003.wav" data-start="6.98" data-track-index="14" data-volume="0.3" ></audio>
+<audio id="sfx9" class="clip" src="assets/sfx/drop_001.ogg" data-start="8.7" data-track-index="12" data-volume="0.5" ></audio>
+<audio id="sfx10" class="clip" src="assets/sfx/click_003.ogg" data-start="9.8" data-track-index="13" data-volume="0.6" ></audio>
+<audio id="sfx11" class="clip" src="assets/sfx/click_003.ogg" data-start="12.53" data-track-index="14" data-volume="0.6" ></audio>
+<audio id="sfx12" class="clip" src="assets/sfx/drop_001.ogg" data-start="12.76" data-track-index="12" data-volume="0.5" ></audio>
+<audio id="sfx13" class="clip" src="assets/sfx/card-slide-1.ogg" data-start="16.3" data-track-index="13" data-volume="0.25" ></audio>
+<audio id="sfx14" class="clip" src="assets/sfx/impactBell_heavy_000.ogg" data-start="20.19" data-track-index="14" data-volume="0.26" ></audio>
+</div>
+<script>
+const RMS=[0.58, 0.33, 0.41, 0.25, 0.32, 0.26, 0.36, 0.34, 0.46, 0.35, 0.3, 0.39, 0.36, 0.42, 0.21, 0.53, 0.22, 0.37, 0.35, 0.42, 0.39, 0.32, 0.57, 0.33, 0.42, 0.27, 0.35, 0.21, 0.34, 0.4, 0.42, 0.34, 0.31, 0.38, 0.38, 0.41, 0.31, 0.49, 0.23, 0.31, 0.43, 0.39, 0.37, 0.73, 0.61, 0.49, 0.79, 0.42, 0.47, 0.82, 0.51, 0.67, 0.65, 0.58, 0.85, 0.54, 0.5, 0.76, 0.51, 0.6, 0.82, 0.48, 0.74, 0.6, 0.51, 0.81, 0.57, 0.48, 0.79, 0.41, 0.6, 0.73, 0.4, 0.78, 0.53, 0.6, 0.88, 0.58, 0.49, 0.8, 0.66, 0.77, 0.71, 0.59, 0.71, 0.56, 0.46, 0.97, 0.63, 0.32, 0.85, 0.23, 0.8, 0.53, 0.69, 0.94, 0.58, 0.83, 0.92, 0.64, 0.59, 0.81, 0.72, 1.0, 0.56, 0.81, 0.9, 0.75, 0.81, 0.94, 0.58, 0.64, 0.61, 0.31, 0.83, 0.43, 0.75, 0.84, 0.66, 0.79];
+const tl=gsap.timeline({paused:true});
+const inW=(s,t,st=.08)=>tl.fromTo(s,{opacity:0,filter:"blur(14px)"},{opacity:1,filter:"blur(0px)",duration:.4,stagger:st,ease:"power3.out"},t);
+const out=(s,t,d=.25)=>tl.to(s,{opacity:0,filter:"blur(12px)",duration:d,ease:"power2.in"},t);
+// halo: respira con el RMS de la musica
+RMS.forEach((v,i)=>tl.to("#halo",{scale:.92+v*.14,opacity:.6+v*.4,duration:.2,ease:"none"},i*.2));
+
+// 1 hook
+tl.fromTo("#hk-num",{scale:1.08},{scale:1,duration:.9,ease:"expo.out"},0);
+tl.to("#hk-num",{y:-330,scale:.42,opacity:.62,duration:.65,ease:"power3.inOut"},1.42); 
+tl.to("#hk-num span",{opacity:0,duration:.25},1.4);
+inW("#hk-q .w",1.72,.12);
+out("#hk-num",3.92,.25); out("#hk-q",3.92,.28);
+
+// 2 telefono
+tl.fromTo("#phone",{y:1400},{y:0,duration:.95,ease:"expo.out"},4.2);
+inW("#h2",4.5);
+const type=(sel,s,t,g)=>{for(let i=1;i<=s.length;i++)tl.set(sel,{textContent:s.slice(0,i)},t+(i-1)*g)};
+tl.set(["#tx1","#tx2"],{opacity:0},0).set("#tx1",{opacity:1},5.34).set("#tx2",{opacity:1},6.56);
+tl.set("#hole",{opacity:0},0).set("#hole",{opacity:1},16.34);
+tl.set(["#r1","#r2","#press","#pressWa"],{opacity:0},0);
+tl.set("#h3",{opacity:0},0);
+tl.to("#r1",{opacity:1,duration:.12},5.15).set("#ph1",{opacity:0},5.34); type("#tx1","620",5.34,.16);
+tl.to("#r1",{opacity:0,duration:.12},6.3).to("#r2",{opacity:1,duration:.12},6.35).set("#ph2",{opacity:0},6.56); type("#tx2","1150",6.56,.14);
+tl.to("#r2",{opacity:0,duration:.2},7.35);
+// camara baja hasta la ganancia
+tl.to("#cam",{y:-960,duration:1.05,ease:"power2.inOut"},7.4);
+const g={v:0};
+tl.fromTo(g,{v:0},{v:530,duration:.75,ease:"power2.out",onUpdate(){document.getElementById("gv").textContent="$"+g.v.toFixed(2)}},8.0); // beat-locked: 8.74s
+tl.to("#gan",{scale:1.2,boxShadow:"0 40px 90px rgba(21,128,61,.28)",duration:.55,ease:"power3.out"},8.7);
+tl.to("#gan",{scale:1,boxShadow:"0 0px 0px rgba(21,128,61,0)",duration:.35,ease:"power2.inOut"},9.5);
+tl.to("#press",{opacity:.28,duration:.07},9.82).to("#press",{opacity:0,duration:.14},9.92);
+// 3 la hoja se cierra y queda Inicio
+tl.to("#sheet",{y:810,duration:.55,ease:"power3.in"},9.98).to("#gan",{y:1703,duration:.55,ease:"power3.in"},9.98).set("#gan",{opacity:0},10.53);
+tl.to("#scrim",{opacity:0,duration:.45},10.05);
+tl.set("#h2",{opacity:0},9);
+tl.to("#cam",{y:0,duration:.95,ease:"power2.inOut"},10.0);
+inW("#h3",10.35);
+tl.to("#cam",{y:-330,duration:.65,ease:"power2.inOut"},11.95); out("#h3",11.95,.25);
+tl.to("#pressWa",{opacity:.4,duration:.07},12.53).to("#pressWa",{opacity:0,duration:.18},12.62); // beat-locked: 12.55s
+tl.fromTo("#wa",{opacity:0,scale:.3,transformOrigin:"92% 0%"},{opacity:1,scale:1,duration:.5,ease:"expo.out"},12.7);
+tl.to("#wa",{x:1000,duration:.32,ease:"power3.in"},15.98);
+// 4 la tarjeta sale del telefono
+tl.fromTo("#hero",{opacity:0},{opacity:1,duration:.05},16.3);
+tl.to("#phone",{y:1500,duration:.75,ease:"power3.in"},16.36);
+tl.to("#hero",{y:-140,scale:1.14,duration:.95,ease:"power2.inOut"},16.36);
+[16.93,17.47,18.02,18.56].forEach((t,i)=>tl.fromTo("#sum .w:nth-of-type("+(i+1)+")",{opacity:0,filter:"blur(14px)"},{opacity:1,filter:"blur(0px)",duration:.35,ease:"power3.out"},t-.05)); // beat-grid
+out("#sum",20.0,.25); tl.to("#hero",{scale:.25,y:-560,opacity:0,filter:"blur(10px)",duration:.38,ease:"power3.in"},19.92);
+// 5 cierre
+tl.fromTo("#mark",{opacity:0,scale:.55},{opacity:1,scale:1,transformOrigin:"50% 50%",duration:.6,ease:"expo.out"},20.17); // 20.19
+tl.to("#mk-l",{strokeDashoffset:0,autoRound:false,duration:.5,ease:"power2.inOut"},20.4);
+tl.fromTo("#mk-d",{scale:0,transformOrigin:"50% 50%"},{scale:1,duration:.35,ease:"back.out(1.6)"},20.84);
+inW("#brand",20.5); inW("#cta",21.25);
+tl.fromTo("#url",{opacity:0,scale:.9},{opacity:1,scale:1,duration:.45,ease:"expo.out"},21.55);
+inW("#nt",21.8);
+tl.set({}, {}, 24);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script>
+</body></html>
